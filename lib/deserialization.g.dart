@@ -141,7 +141,7 @@ class $TorrentDetailCustomDeserializer
     item.nextAnnounce = map['next_announce'] as int;
     item.seedsPeersRatio = map['seeds_peers_ratio'] as double;
     item.distributedCopies = map['distributed_copies'] as double;
-    item.lastSeenComplete = map['last_seen_complete'] as int;
+    item.lastSeenComplete = map['last_seen_complete'] as int?;
     return item;
   }
 }

@@ -246,7 +246,7 @@ class TorrentDetail {
   late double distributedCopies;
 
   @MapKey('last_seen_complete')
-  late int lastSeenComplete;
+  late int? lastSeenComplete;
 
   @override
   String toString() {
