@@ -74,6 +74,36 @@ const sessionStatusKeys = [
   'payload_download_rate',
 ];
 
+class $TorrentCountsCustomDeserializer
+    extends CustomDeserializer<TorrentCounts> {
+  @override
+  TorrentCounts deserialize(Object? o) {
+    var oAsMap = (o as Map<Object, Object?>);
+    var map = oAsMap.cast<String, Object?>();
+    var item = TorrentCounts();
+    item.checking = map['ses.num_checking_torrents'] as int;
+    item.downloading = map['ses.num_downloading_torrents'] as int;
+    item.error = map['ses.num_error_torrents'] as int;
+    item.queuedDownload = map['ses.num_queued_download_torrents'] as int;
+    item.queuedSeeding = map['ses.num_queued_seeding_torrents'] as int;
+    item.seeding = map['ses.num_seeding_torrents'] as int;
+    item.stopped = map['ses.num_stopped_torrents'] as int;
+    item.uploadOnly = map['ses.num_upload_only_torrents'] as int;
+    return item;
+  }
+}
+
+const torrentCountsKeys = [
+  'ses.num_checking_torrents',
+  'ses.num_downloading_torrents',
+  'ses.num_error_torrents',
+  'ses.num_queued_download_torrents',
+  'ses.num_queued_seeding_torrents',
+  'ses.num_seeding_torrents',
+  'ses.num_stopped_torrents',
+  'ses.num_upload_only_torrents',
+];
+
 class $FilterTreeCustomDeserializer extends CustomDeserializer<FilterTree> {
   @override
   FilterTree deserialize(Object? o) {
@@ -387,6 +417,8 @@ class $CustomDeserializerFactoryImpl extends CustomDeserializerFactory {
         return $TorrentListItemCustomDeserializer();
       case SessionStatus:
         return $SessionStatusCustomDeserializer();
+      case TorrentCounts:
+        return $TorrentCountsCustomDeserializer();
       case FilterTree:
         return $FilterTreeCustomDeserializer();
       case TorrentDetail:

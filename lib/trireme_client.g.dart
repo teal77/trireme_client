@@ -45,6 +45,17 @@ class _$TriremeClientImpl extends TriremeClient {
   }
 
   @override
+  Future<TorrentCounts> getTorrentCounts(
+      {List<String> keys = torrentCountsKeys}) async {
+    var result = await _client
+        .rpcCall<Map<Object, Object?>>('core.get_session_status', [keys]);
+    var deserializer = CustomDeserializerFactory()
+        .createDeserializer(TorrentCounts) as CustomDeserializer<TorrentCounts>;
+    var result2 = deserializer.deserialize(result);
+    return result2;
+  }
+
+  @override
   Future<dynamic> pauseSession() async {
     var result = await _client.rpcCall<dynamic>('core.pause_session');
     return result;

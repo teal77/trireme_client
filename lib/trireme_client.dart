@@ -88,6 +88,10 @@ abstract class TriremeClient {
   Future<Response<SessionStatus>> getSessionStatus(
       {List<String> sessionStatusKeys = sessionStatusKeys});
 
+  @ApiName('core.get_session_status')
+  Future<TorrentCounts> getTorrentCounts(
+      {List<String> keys = torrentCountsKeys});
+
   @ApiName('core.pause_session')
   Future pauseSession();
 

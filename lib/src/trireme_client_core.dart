@@ -136,9 +136,9 @@ class DelugeClient {
       var r = _requests.remove(requestId);
 
       if (_connection is Deluge1Connection) {
-        var delugeRpcError = response[2] as List<Object>;
-        r?.onError(delugeRpcError[0] as String, delugeRpcError[1] as String,
-            delugeRpcError[2] as String);
+        var delugeRpcError = response[2] as List<Object?>;
+        r?.onError(delugeRpcError[0].toString(), delugeRpcError[1].toString(),
+            delugeRpcError[2].toString());
       } else {
         r?.onError(response[2] as String, response[3].toString(),
             response[5] as String);

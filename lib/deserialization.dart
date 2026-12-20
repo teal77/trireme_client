@@ -123,6 +123,43 @@ class SessionStatus {
 }
 
 @customDeserialize
+class TorrentCounts {
+  @MapKey('ses.num_checking_torrents')
+  late int checking;
+
+  @MapKey('ses.num_downloading_torrents')
+  late int downloading;
+
+  @MapKey('ses.num_error_torrents')
+  late int error;
+
+  @MapKey('ses.num_queued_download_torrents')
+  late int queuedDownload;
+
+  @MapKey('ses.num_queued_seeding_torrents')
+  late int queuedSeeding;
+
+  @MapKey('ses.num_seeding_torrents')
+  late int seeding;
+
+  @MapKey('ses.num_stopped_torrents')
+  late int stopped;
+
+  @MapKey('ses.num_upload_only_torrents')
+  late int uploadOnly;
+
+  int total() =>
+      checking +
+      downloading +
+      error +
+      queuedDownload +
+      queuedSeeding +
+      seeding +
+      stopped +
+      uploadOnly;
+}
+
+@customDeserialize
 class FilterTree {
   @MapKey('state')
   late List<Object> statusFilters;
